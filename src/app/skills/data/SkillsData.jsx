@@ -1,0 +1,66 @@
+import { Code2, Laptop, Brain, Wrench, Users, Globe2 } from "lucide-react";
+export const skillCards = [
+  {
+    title: "Programming Languages",
+    desc: "Core programming languages I use to build logic and solve problems.",
+    icon: Code2,
+    iconColor: "text-purple-400 bg-purple-500/15 border-purple-500/30",
+    barColor: "from-purple-600 to-indigo-500",
+    percentage: "90%",
+    skills: ["Python", "Java", "JavaScript"],
+  },
+  {
+    title: "Frontend Development",
+    desc: "Technologies I use to create responsive and interactive UIs.",
+    icon: Laptop,
+    iconColor: "text-cyan-400 bg-cyan-500/15 border-cyan-500/30",
+    barColor: "from-cyan-500 to-blue-500",
+    percentage: "85%",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    title: "Data Science & AI",
+    desc: "Tools and libraries I use for data analysis, machine learning and AI.",
+    icon: Brain,
+    iconColor: "text-purple-400 bg-purple-500/15 border-purple-500/30",
+    barColor: "from-purple-500 to-pink-500",
+    percentage: "80%",
+    skills: ["Python", "NumPy", "Pandas", "Scikit-learn", "Matplotlib"],
+  },
+  {
+    title: "Tools & Platforms",
+    desc: "Development and collaboration tools that help me build and work efficiently.",
+    icon: Wrench,
+    iconColor: "text-amber-400 bg-amber-500/15 border-amber-500/30",
+    barColor: "from-amber-500 to-orange-500",
+    percentage: "85%",
+    skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Google Colab"],
+  },
+  {
+    title: "Soft Skills",
+    desc: "The skills that help me work better, learn faster and grow continuously.",
+    icon: Users,
+    iconColor: "text-pink-400 bg-pink-500/15 border-pink-500/30",
+    barColor: "from-pink-500 to-rose-500",
+    percentage: "90%",
+    skills: ["Problem Solving", "Communication", "Teamwork", "Adaptability"],
+  },
+  {
+    title: "Languages",
+    desc: "Languages I am comfortable with.",
+    icon: Globe2,
+    iconColor: "text-emerald-400 bg-emerald-500/15 border-emerald-500/30",
+    barColor: "from-emerald-400 to-teal-500",
+    percentage: "95%",
+    skills: ["English", "Hindi"],
+  },
+];
+
+export const summaryItems = [
+  { label: "Programming Languages", value: "90%", color: "bg-purple-500" },
+  { label: "Frontend Development", value: "85%", color: "bg-cyan-400" },
+  { label: "Data Science & AI", value: "80%", color: "bg-indigo-400" },
+  { label: "Tools & Platforms", value: "85%", color: "bg-amber-400" },
+  { label: "Soft Skills", value: "90%", color: "bg-pink-500" },
+  { label: "Languages", value: "95%", color: "bg-emerald-400" },
+];
