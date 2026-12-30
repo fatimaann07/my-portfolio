@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import cloudinary from "@/lib/cloudinary";
 
@@ -7,12 +8,14 @@ export const runtime = "nodejs";
 
 export async function POST(req) {
   try {
+    // Authentication
     const session = await getServerSession(authOptions);
 
     if (!session || session.user?.role !== "admin") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    // Get uploaded file
     const formData = await req.formData();
     const file = formData.get("certificate");
 
@@ -23,6 +26,7 @@ export async function POST(req) {
       );
     }
 
+    // Validate file type
     const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
 
     if (!allowedTypes.includes(file.type)) {
@@ -32,6 +36,7 @@ export async function POST(req) {
       );
     }
 
+    // Validate file size (10MB)
     if (file.size === 0 || file.size > 10 * 1024 * 1024) {
       return NextResponse.json(
         { error: "File must be between 1 byte and 10MB" },
@@ -39,17 +44,18 @@ export async function POST(req) {
       );
     }
 
+    // Convert file to buffer
     const buffer = Buffer.from(await file.arrayBuffer());
 
-    const resourceType = file.type === "application/pdf" ? "raw" : "image";
-
+    // Upload PDF and images as image resources
     const result = await new Promise((resolve, reject) => {
       cloudinary.uploader
         .upload_stream(
           {
             folder: "portfolio/certificates",
-            resource_type: resourceType,
+            resource_type: "image",
             access_mode: "public",
+            format: file.type === "application/pdf" ? "pdf" : undefined,
           },
           (error, result) => {
             if (error) reject(error);
