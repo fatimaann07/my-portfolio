@@ -54,7 +54,7 @@ export default function UploadForm() {
         issueDate: data.issueDate,
         category: data.category,
         logoType: data.logoType,
-        verificationUrl: data.verificationUrl,
+
         description: data.description,
 
         certificateUrl: uploadResult.url,
@@ -256,21 +256,6 @@ export default function UploadForm() {
                 {errors.certificate.message}
               </p>
             )}
-          </div>
-
-          {/* Verification URL */}
-
-          <div>
-            <label className="text-xs font-semibold text-slate-300">
-              Verification URL
-            </label>
-
-            <input
-              type="url"
-              {...register("verificationUrl")}
-              placeholder="https://..."
-              className="w-full px-3 py-2 rounded-xl bg-[#141a29] border border-white/10 text-xs text-white mt-1"
-            />
           </div>
 
           {/* Description */}
