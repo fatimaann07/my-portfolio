@@ -40,6 +40,15 @@ const certificateSchema = new mongoose.Schema(
       required: true,
     },
 
+    imageUrl: {
+  type: String,
+  required: true,
+},
+
+imagePublicId: {
+  type: String,
+},
+
     resourceType: {
       type: String,
       default: "image",

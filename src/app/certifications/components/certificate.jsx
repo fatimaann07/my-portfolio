@@ -93,39 +93,45 @@ function Certificate({
           className="rounded-2xl bg-[#0c1018] border border-white/5 hover:border-purple-500/40 transition-all flex flex-col justify-between shadow-lg shadow-black/40 overflow-hidden group">
           <div>
             {/* Certificate Preview */}
-            <div className="relative w-full h-44 bg-linear-to-br from-[#121626] to-[#0a0d18] overflow-hidden border-b border-white/5">
-              <a
-                href={cert.certificateUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full h-full flex flex-col items-center justify-center">
-                <Award
-                  size={45}
-                  className="text-purple-400/40 mb-3 group-hover:scale-110 transition-transform"
-                />
+    
+<div className="relative w-full h-44 bg-[#121626] overflow-hidden border-b border-white/5">
 
-                <span className="text-xs font-semibold text-purple-300">
-                  {cert.issuer} Certificate
-                </span>
+  {cert.imageUrl ? (
+    <a
+      href={cert.certificateUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="block w-full h-full"
+    >
+      <img
+        src={cert.imageUrl}
+        alt={cert.title}
+        className="w-full h-full object-fill shrink-0"
+      />
+    </a>
+  ) : (
+    <div className="w-full h-full flex flex-col items-center justify-center">
+      <Award size={40} className="text-purple-400/40 mb-2" />
+      <span className="text-xs text-slate-500">
+        No Certificate Image
+      </span>
+    </div>
+  )}
 
-                <span className="text-[10px] text-slate-500 mt-1">
-                  Click to preview
-                </span>
-              </a>
+  {/* Issuer Logo */}
+  <div className="absolute top-3 left-3 z-10">
+    {renderIssuerLogo(cert.logoType)}
+  </div>
 
-              {/* Issuer Logo */}
-              <div className="absolute top-3 left-3 z-10">
-                {renderIssuerLogo(cert.logoType)}
-              </div>
+  {/* Uploaded Badge */}
+  <div className="absolute top-3 right-3 z-10">
+    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-black/75 text-cyan-400 border border-cyan-500/40">
+      <CheckCircle2 size={11} />
+      Uploaded
+    </span>
+  </div>
 
-              {/* Uploaded Badge */}
-              <div className="absolute top-3 right-3 z-10">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-black/75 text-cyan-400 border border-cyan-500/40">
-                  <CheckCircle2 size={11} />
-                  Uploaded
-                </span>
-              </div>
-            </div>
+</div>
 
             {/* Certificate Details */}
             <div className="p-5 sm:p-6 space-y-2">

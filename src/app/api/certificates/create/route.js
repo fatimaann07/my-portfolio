@@ -22,26 +22,28 @@ export async function POST(req) {
     const data = await req.json();
 
     const {
-      title,
-      issuer,
-      issueDate,
-      category,
-      logoType,
-      certificateUrl,
-      publicId,
-      resourceType,
-      verificationUrl,
-      description,
-    } = data;
+  title,
+  issuer,
+  issueDate,
+  category,
+  logoType,
+  certificateUrl,
+  publicId,
+  resourceType,
+  imageUrl,
+  imagePublicId,
+  verificationUrl,
+  description,
+} = data;
 
-    // Validate required fields
     if (
-      !title?.trim() ||
-      !issuer?.trim() ||
-      !issueDate ||
-      !certificateUrl ||
-      !publicId
-    ) {
+  !title?.trim() ||
+  !issuer?.trim() ||
+  !issueDate ||
+  !certificateUrl ||
+  !publicId ||
+  !imageUrl
+) {
       return NextResponse.json(
         { error: "Please provide all required fields" },
         { status: 400 },
@@ -49,29 +51,39 @@ export async function POST(req) {
     }
 
     // Validate URLs
-    try {
-      const certificate = new URL(certificateUrl);
+try {
+  const certificate = new URL(certificateUrl);
 
-      if (
-        certificate.protocol !== "https:" ||
-        certificate.hostname !== "res.cloudinary.com"
-      ) {
-        throw new Error("Invalid Cloudinary URL");
-      }
+  if (
+    certificate.protocol !== "https:" ||
+    certificate.hostname !== "res.cloudinary.com"
+  ) {
+    throw new Error("Invalid Cloudinary URL");
+  }
 
-      if (verificationUrl) {
-        const verification = new URL(verificationUrl);
+  // Validate Image URL
+  const image = new URL(imageUrl);
 
-        if (!["http:", "https:"].includes(verification.protocol)) {
-          throw new Error("Invalid verification URL");
-        }
-      }
-    } catch {
-      return NextResponse.json(
-        { error: "Invalid certificate or verification URL" },
-        { status: 400 },
-      );
+  if (
+    image.protocol !== "https:" ||
+    image.hostname !== "res.cloudinary.com"
+  ) {
+    throw new Error("Invalid Cloudinary image URL");
+  }
+
+  if (verificationUrl) {
+    const verification = new URL(verificationUrl);
+
+    if (!["http:", "https:"].includes(verification.protocol)) {
+      throw new Error("Invalid verification URL");
     }
+  }
+} catch {
+  return NextResponse.json(
+    { error: "Invalid certificate or verification URL" },
+    { status: 400 },
+  );
+}
 
     await connectDB();
     console.log("Certificate model:", Certificate.modelName);
@@ -80,16 +92,23 @@ export async function POST(req) {
 
     // Save certificate
     const newCertificate = await Certificate.create({
-      title,
-      issuer,
-      issueDate,
-      category,
-      logoType,
-      certificateUrl,
-      publicId,
-      resourceType,
-      description,
-    });
+  title,
+  issuer,
+  issueDate,
+  category,
+  logoType,
+
+  // PDF Details
+  certificateUrl,
+  publicId,
+  resourceType,
+
+  // Image Details
+  imageUrl,
+  imagePublicId,
+
+  description,
+});
 
     return NextResponse.json(
       {

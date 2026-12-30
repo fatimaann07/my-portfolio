@@ -24,6 +24,7 @@ export default function UploadForm() {
   });
 
   const selectedFile = watch("certificate");
+  const selectedImage = watch("certificateImage");
 
   const onSubmit = async (data) => {
     try {
@@ -46,21 +47,45 @@ export default function UploadForm() {
         throw new Error(uploadResult.error);
       }
 
+      // STEP 2: Upload certificate image to Cloudinary
+
+const imageFormData = new FormData();
+
+imageFormData.append(
+  "certificate",
+  data.certificateImage[0]
+);
+
+const imageResponse = await fetch("/api/certificates/upload", {
+  method: "POST",
+  body: imageFormData,
+});
+
+const imageResult = await imageResponse.json();
+
+if (!imageResponse.ok) {
+  throw new Error(imageResult.error);
+}
+
       // STEP 2: Save certificate details in MongoDB
 
       const certificateData = {
-        title: data.title,
-        issuer: data.issuer,
-        issueDate: data.issueDate,
-        category: data.category,
-        logoType: data.logoType,
+  title: data.title,
+  issuer: data.issuer,
+  issueDate: data.issueDate,
+  category: data.category,
+  logoType: data.logoType,
+  description: data.description,
 
-        description: data.description,
+  // PDF details
+  certificateUrl: uploadResult.url,
+  publicId: uploadResult.publicId,
+  resourceType: uploadResult.resourceType,
 
-        certificateUrl: uploadResult.url,
-        publicId: uploadResult.publicId,
-        resourceType: uploadResult.resourceType,
-      };
+  // Image details
+  imageUrl: imageResult.url,
+  imagePublicId: imageResult.publicId,
+};
 
       const saveResponse = await fetch("/api/certificates/create", {
         method: "POST",
@@ -257,6 +282,48 @@ export default function UploadForm() {
               </p>
             )}
           </div>
+
+          {/* Certificate Image */}
+
+<div>
+  <label className="text-xs font-semibold text-slate-300">
+    Upload Certificate Image *
+  </label>
+
+  <label className="flex items-center gap-3 p-4 mt-1 rounded-xl border border-dashed border-purple-500/40 bg-[#141a29] cursor-pointer hover:border-purple-500">
+
+    <Upload size={20} className="text-purple-400" />
+
+    <span className="text-xs text-slate-300">
+      {selectedImage?.[0]?.name || "Select Certificate Image (JPG/PNG)"}
+    </span>
+
+    <input
+      type="file"
+      accept="image/png,image/jpeg"
+      {...register("certificateImage", {
+        required: "Please upload a certificate image",
+
+        validate: {
+          fileType: (files) =>
+            ["image/png", "image/jpeg"].includes(files?.[0]?.type) ||
+            "Only JPG and PNG images are allowed",
+
+          fileSize: (files) =>
+            files?.[0]?.size <= 5 * 1024 * 1024 ||
+            "Maximum image size is 5MB",
+        },
+      })}
+      className="hidden"
+    />
+  </label>
+
+  {errors.certificateImage && (
+    <p className="text-red-400 text-xs mt-1">
+      {errors.certificateImage.message}
+    </p>
+  )}
+</div>
 
           {/* Description */}
 
