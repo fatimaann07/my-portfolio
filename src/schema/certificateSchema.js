@@ -1,3 +1,4 @@
+```javascript
 import mongoose from "mongoose";
 
 const certificateSchema = new mongoose.Schema(
@@ -16,8 +17,13 @@ const certificateSchema = new mongoose.Schema(
 
     category: {
       type: String,
-      required: true,
+      default: "Others",
       trim: true,
+    },
+
+    logoType: {
+      type: String,
+      default: "default",
     },
 
     description: {
@@ -25,17 +31,24 @@ const certificateSchema = new mongoose.Schema(
       default: "",
     },
 
-    image: {
+    certificateUrl: {
       type: String,
-      default: "",
-    },
-    issueDate: {
-      type: Date,
+      required: true,
     },
 
-    public_id: {
+    publicId: {
       type: String,
-      default: "",
+      required: true,
+    },
+
+    resourceType: {
+      type: String,
+      default: "image",
+    },
+
+    issueDate: {
+      type: String,
+      required: true,
     },
   },
   {
@@ -44,3 +57,4 @@ const certificateSchema = new mongoose.Schema(
 );
 
 export default certificateSchema;
+```;

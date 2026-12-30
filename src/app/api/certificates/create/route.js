@@ -88,7 +88,6 @@ export async function POST(req) {
       certificateUrl,
       publicId,
       resourceType,
-      verificationUrl,
       description,
     });
 
