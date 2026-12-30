@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -17,53 +17,42 @@ export default function CertificationsPage() {
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState(null);
 
-  // Fetch certificates from MongoDB
-  const fetchCertificates = async () => {
-    try {
-      setError("");
+  // Fetch certificates from API
+  const getCertificates = async () => {
+    const response = await fetch("/api/certificates", {
+      method: "GET",
+      cache: "no-store",
+    });
 
-      const response = await fetch("/api/certificates", {
-        cache: "no-store",
-      });
+    const data = await response.json();
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to fetch certificates");
-      }
-
-      setCertifications(data.certificates || []);
-    } catch (error) {
-      console.error("Certificate fetching error:", error);
-      setError(error.message || "Something went wrong");
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to fetch certificates");
     }
+
+    if (!Array.isArray(data.certificates)) {
+      throw new Error("Invalid certificates response");
+    }
+
+    return data.certificates;
   };
 
-  // Initial certificate fetching
+  // Initial fetching
   useEffect(() => {
     let ignore = false;
 
     async function loadCertificates() {
       try {
-        const response = await fetch("/api/certificates", {
-          cache: "no-store",
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || "Failed to fetch certificates");
-        }
+        const certificates = await getCertificates();
 
         if (!ignore) {
-          setCertifications(data.certificates || []);
+          setCertifications(certificates);
+          setError("");
         }
-      } catch (error) {
+      } catch (err) {
         if (!ignore) {
-          console.error("Certificate fetching error:", error);
-          setError(error.message || "Something went wrong");
+          console.error("Certificate fetching error:", err);
+          setError(err.message || "Something went wrong");
         }
       } finally {
         if (!ignore) {
@@ -78,6 +67,23 @@ export default function CertificationsPage() {
       ignore = true;
     };
   }, []);
+
+  // Retry fetching
+  const handleRetry = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const certificates = await getCertificates();
+
+      setCertifications(certificates);
+    } catch (err) {
+      console.error("Certificate fetching error:", err);
+      setError(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Delete certificate
   const handleDeleteCertificate = async (id, title) => {
@@ -100,14 +106,13 @@ export default function CertificationsPage() {
         throw new Error(data.error || "Failed to delete certificate");
       }
 
-      // Remove deleted certificate from UI
       setCertifications((prev) => prev.filter((cert) => cert._id !== id));
 
       window.alert("Certificate deleted successfully!");
-    } catch (error) {
-      console.error("Certificate deletion error:", error);
+    } catch (err) {
+      console.error("Certificate deletion error:", err);
 
-      window.alert(error.message || "Failed to delete certificate");
+      window.alert(err.message || "Failed to delete certificate");
     } finally {
       setDeletingId(null);
     }
@@ -145,10 +150,10 @@ export default function CertificationsPage() {
           </div>
         ) : error ? (
           <div className="text-center py-16 text-red-400">
-            {error}
+            <p>{error}</p>
 
             <button
-              onClick={fetchCertificates}
+              onClick={handleRetry}
               className="block mx-auto mt-4 text-purple-400 underline">
               Try again
             </button>
