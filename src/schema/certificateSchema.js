@@ -1,4 +1,3 @@
-```javascript
 import mongoose from "mongoose";
 
 const certificateSchema = new mongoose.Schema(
@@ -57,4 +56,3 @@ const certificateSchema = new mongoose.Schema(
 );
 
 export default certificateSchema;
-```;
