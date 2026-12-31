@@ -55,7 +55,8 @@ function Navbar() {
         <div>
           <Link
             href="/"
-            className="text-[35px] flex gap-2 text-purple-500 font-extrabold items-center">
+            className="text-[35px] flex gap-2 text-purple-500 font-extrabold items-center"
+          >
             AF
             <span className="text-sm text-white">Ansaf Fatima</span>
           </Link>
@@ -75,7 +76,8 @@ function Navbar() {
                       isActive
                         ? "text-purple-400 font-bold"
                         : "text-slate-300 hover:text-purple-400"
-                    }`}>
+                    }`}
+                  >
                     {item.name}
 
                     <span
@@ -98,7 +100,8 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="text-2xl hover:scale-110 transition-all text-slate-300 hover:text-white"
-            aria-label="GitHub">
+            aria-label="GitHub"
+          >
             <FaGithub />
           </a>
 
@@ -108,7 +111,8 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="text-2xl hover:scale-110 transition-all text-slate-300 hover:text-white"
-            aria-label="LinkedIn">
+            aria-label="LinkedIn"
+          >
             <FaLinkedin />
           </a>
 
@@ -116,7 +120,8 @@ function Navbar() {
           <a
             href="/Resume.pdf"
             download="Ansaf_Fatima_Resume.pdf"
-            className="h-10 flex items-center justify-center px-4 border border-purple-700 rounded-lg text-sm bg-purple-700 font-semibold gap-2 hover:bg-purple-600 transition-colors shadow-lg shadow-purple-950/40">
+            className="h-10 flex items-center justify-center px-4 border border-purple-700 rounded-lg text-sm bg-purple-700 font-semibold gap-2 hover:bg-purple-600 transition-colors shadow-lg shadow-purple-950/40"
+          >
             Download Resume
             <MdOutlineFileDownload size={20} />
           </a>
@@ -126,14 +131,16 @@ function Navbar() {
             (isAuthenticated ? (
               <button
                 onClick={handleLogout}
-                className="h-10 flex items-center justify-center px-4 border border-red-500/40 rounded-lg text-sm bg-red-500/10 text-red-400 font-semibold gap-2 hover:bg-red-500 hover:text-white transition-colors">
+                className="h-10 flex items-center justify-center px-4 border border-red-500/40 rounded-lg text-sm bg-red-500/10 text-red-400 font-semibold gap-2 hover:bg-red-500 hover:text-white transition-colors"
+              >
                 Logout
                 <MdLogout size={20} />
               </button>
             ) : (
               <Link
                 href="/login"
-                className="h-10 flex items-center justify-center px-4 border border-purple-500/40 rounded-lg text-sm bg-purple-600/20 text-purple-300 font-semibold gap-2 hover:bg-purple-600 hover:text-white transition-colors">
+                className="h-10 flex items-center justify-center px-4 border border-purple-500/40 rounded-lg text-sm bg-purple-600/20 text-purple-300 font-semibold gap-2 hover:bg-purple-600 hover:text-white transition-colors"
+              >
                 Login
                 <MdLogin size={20} />
               </Link>
@@ -146,7 +153,8 @@ function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="text-[30px] flex gap-2 text-purple-500 font-extrabold items-center">
+          className="text-[30px] flex gap-2 text-purple-500 font-extrabold items-center"
+        >
           AF
           <span className="text-sm text-white">Ansaf Fatima</span>
         </Link>
@@ -155,7 +163,8 @@ function Navbar() {
         <button
           onClick={() => setIsOpen(true)}
           className="text-3xl text-white hover:text-purple-500 transition-colors"
-          aria-label="Open menu">
+          aria-label="Open menu"
+        >
           <MdMenu />
         </button>
       </nav>
@@ -172,7 +181,8 @@ function Navbar() {
       <aside
         className={`lg:hidden fixed top-0 right-0 h-full w-72 bg-[#080d17] border-l border-gray-800 z-50 transform transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
-        }`}>
+        }`}
+      >
         {/* Drawer Header */}
         <div className="h-18 flex items-center justify-between px-6 border-b border-gray-800">
           <div className="text-purple-500 text-2xl font-extrabold">AF</div>
@@ -180,7 +190,8 @@ function Navbar() {
           <button
             onClick={() => setIsOpen(false)}
             className="text-3xl hover:text-purple-500 transition-colors text-slate-300"
-            aria-label="Close menu">
+            aria-label="Close menu"
+          >
             <MdClose />
           </button>
         </div>
@@ -199,7 +210,8 @@ function Navbar() {
                     isActive
                       ? "text-purple-400 font-bold"
                       : "text-slate-300 hover:text-purple-400"
-                  }`}>
+                  }`}
+                >
                   {item.name}
 
                   <span
@@ -226,7 +238,8 @@ function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-2xl hover:text-purple-500 hover:scale-110 transition-all text-slate-300"
-              aria-label="GitHub">
+              aria-label="GitHub"
+            >
               <FaGithub />
             </a>
 
@@ -235,25 +248,20 @@ function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-2xl hover:text-purple-500 hover:scale-110 transition-all text-slate-300"
-              aria-label="LinkedIn">
+              aria-label="LinkedIn"
+            >
               <FaLinkedin />
             </a>
-
-            <button
-              type="button"
-              className="text-2xl hover:text-purple-500 hover:scale-110 transition-all text-slate-300"
-              aria-label="Theme">
-              <MdOutlineWbSunny />
-            </button>
           </div>
         </div>
 
         {/* Resume */}
         <div className="px-6 mb-4">
           <a
-            href="/Resume.pdf"
-            download="Ansaf_Fatima_Resume.pdf"
-            className="w-full h-11 flex items-center justify-center px-4 border border-purple-700 rounded-lg text-sm bg-purple-700 font-semibold gap-2 hover:bg-purple-600 transition-colors shadow-lg shadow-purple-950/40 text-white">
+            href="public/Resume.pdf"
+            download="public/My Resume (1).pdf"
+            className="w-full h-11 flex items-center justify-center px-4 border border-purple-700 rounded-lg text-sm bg-purple-700 font-semibold gap-2 hover:bg-purple-600 transition-colors shadow-lg shadow-purple-950/40 text-white"
+          >
             Download Resume
             <MdOutlineFileDownload size={20} />
           </a>
@@ -265,7 +273,8 @@ function Navbar() {
             (isAuthenticated ? (
               <button
                 onClick={handleLogout}
-                className="w-full h-11 flex items-center justify-center px-4 border border-red-500/40 rounded-lg text-sm bg-red-500/10 text-red-400 font-semibold gap-2 hover:bg-red-500 hover:text-white transition-colors">
+                className="w-full h-11 flex items-center justify-center px-4 border border-red-500/40 rounded-lg text-sm bg-red-500/10 text-red-400 font-semibold gap-2 hover:bg-red-500 hover:text-white transition-colors"
+              >
                 Logout
                 <MdLogout size={20} />
               </button>
@@ -273,7 +282,8 @@ function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setIsOpen(false)}
-                className="w-full h-11 flex items-center justify-center px-4 border border-purple-500/40 rounded-lg text-sm bg-purple-600/20 text-purple-300 font-semibold gap-2 hover:bg-purple-600 hover:text-white transition-colors">
+                className="w-full h-11 flex items-center justify-center px-4 border border-purple-500/40 rounded-lg text-sm bg-purple-600/20 text-purple-300 font-semibold gap-2 hover:bg-purple-600 hover:text-white transition-colors"
+              >
                 Login
                 <MdLogin size={20} />
               </Link>

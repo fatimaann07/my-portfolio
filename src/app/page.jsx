@@ -299,7 +299,7 @@ export default function Home() {
               </h3>
             </div>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {["Java", "Python", "JavaScript", "C++"].map((skill, idx) => (
+              {["Java", "Python", "JavaScript"].map((skill, idx) => (
                 <span
                   key={idx}
                   className="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#121724] text-slate-300 border border-white/5"

@@ -3,7 +3,7 @@ function MetricCounter() {
   return (
     <section className="p-6 sm:p-8 rounded-2xl bg-[#0c1018] border border-white/5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
       {[
-        { icon: Code2, count: "120+", label: "Problems Solved" },
+        { icon: Code2, count: "50+", label: "Problems Solved" },
         { icon: Trophy, count: "1", label: "Projects Completed" },
         { icon: Calendar, count: "7+", label: "Certifications" },
         { icon: BookOpen, count: "3+", label: "Years of Learning" },
